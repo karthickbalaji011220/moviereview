@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineVerse | Movie Discovery Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Light Theme Variables */
+            --primary: #e50914;
+            --primary-dark: #b2070f;
+            --secondary: #221f1f;
+            --accent: #f5c518;
+            --light: #f5f5f5;
+            --dark: #141414;
+            --gray: #8c8c8c;
+            --light-gray: #e0e0e0;
+            --card-bg: #ffffff;
+            --body-bg: #f8f9fa;
+            --text-color: #333333;
+            --text-secondary: #666666;
+            --border-color: #e0e0e0;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --border-radius: 12px;
+        }
+
+        /* Dark Theme Variables */
+        [data-theme="dark"] {
+            --primary: #e50914;
+            --primary-dark: #b2070f;
+            --secondary: #1a1a1a;
+            --accent: #f5c518;
+            --light: #2d2d2d;
+            --dark: #ffffff;
+            --gray: #a0a0a0;
+            --light-gray: #3d3d3d;
+            --card-bg: #242424;
+            --body-bg: #121212;
+            --text-color: #ffffff;
+            --text-secondary: #b0b0b0;
+            --border-color: #404040;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--body-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: var(--transition);
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            max-width: 100%;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: var(--card-bg);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            text-decoration: none;
+            color: var(--text-color);
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--text-color);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background-color: var(--light-gray);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            outline: none;
+        }
+
+        .theme-toggle::before {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background-color: white;
+            border-radius: 50%;
+            transition: var(--transition);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        [data-theme="dark"] .theme-toggle::before {
+            transform: translateX(30px);
+            background-color: var(--dark);
+        }
+
+        .theme-toggle i {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+
+        .theme-toggle .fa-sun {
+            left: 8px;
+            color: #f39c12;
+        }
+
+        .theme-toggle .fa-moon {
+            right: 8px;
+            color: #f1c40f;
+        }
+
+        /* Search Bar */
+        .search-container {
+            position: relative;
+            flex-grow: 1;
+            max-width: 500px;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 0.85rem 1.5rem 0.85rem 3rem;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            height: 500px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-bottom: 3rem;
+            box-shadow: var(--box-shadow);
+        }
+
+        .hero-backdrop {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.6);
+            transition: transform 10s ease;
+        }
+
+        .hero-section:hover .hero-backdrop {
+            transform: scale(1.05);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 4rem;
+            background: linear-gradient(90deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.5) 50%, transparent 100%);
+        }
+
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: white;
+            max-width: 600px;
+        }
+
+        .hero-overview {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.85rem 1.8rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(229, 9, 20, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        /* Section Styles */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.5rem;
+            border: 2px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            border-color: var(--primary);
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Movies Grid */
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .movie-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .movie-card:hover .movie-poster {
+            transform: scale(1.05);
+        }
+
+        .movie-content {
+            padding: 1.2rem;
+        }
+
+        .movie-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.8rem;
+        }
+
+        .movie-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-color);
+            margin-bottom: 0.3rem;
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .movie-year {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .movie-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background-color: rgba(245, 197, 24, 0.15);
+            color: var(--accent);
+            padding: 0.3rem 0.6rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .movie-overview {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .movie-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .movie-genres {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .genre-tag {
+            background-color: var(--light-gray);
+            color: var(--text-color);
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .favorite-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--light-gray);
+            border: none;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .favorite-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .favorite-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .movie-card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .page-btn {
+            width: 45px;
+            height: 45px;
+            border: 2px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .page-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .page-btn.active {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .page-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem;
+            grid-column: 1 / -1;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--light-gray);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Movie Details Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            transform: translateY(30px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            color: var(--text-color);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            color: var(--text-color);
+            background-color: var(--light-gray);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .movie-detail {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+        }
+
+        .detail-poster {
+            width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .detail-content h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .detail-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .detail-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(245, 197, 24, 0.15);
+            color: var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-weight: 700;
+        }
+
+        .detail-year {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .detail-runtime {
+            color: var(--text-secondary);
+        }
+
+        .detail-overview {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+        }
+
+        .detail-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-item h4 {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .info-item p {
+            color: var(--text-secondary);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            grid-column: 1 / -1;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .empty-state p {
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            background-color: var(--card-bg);
+            margin-top: 3rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .movie-detail {
+                grid-template-columns: 1fr;
+            }
+            
+            .detail-poster {
+                max-width: 300px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .nav-links {
+                justify-content: center;
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+            
+            .hero-content {
+                padding: 0 2rem;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .movies-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .modal {
+                width: 95%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .movies-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-actions {
+                flex-direction: column;
+            }
+            
+            .filters {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <a href="#" class="logo" onclick="showPage('home'); return false;">
+                    <i class="fas fa-film"></i>
+                    <span>CineVerse</span>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="#" class="nav-link active" onclick="showPage('home'); return false;">Home</a>
+                    <a href="#" class="nav-link" onclick="showPage('movies'); return false;">Movies</a>
+                    <a href="#" class="nav-link" onclick="showPage('favorites'); return false;">Favorites</a>
+                    <a href="#" class="nav-link" onclick="showPage('trending'); return false;">Trending</a>
+                </div>
+                
+                <div class="header-controls">
+                    <div class="search-container">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-bar" id="searchInput" placeholder="Search movies..." onkeyup="debouncedSearch()">
+                    </div>
+                    
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-sun"></i>
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Page -->
+            <div class="page active" id="home-page">
+                <div class="hero-section" id="heroSection">
+                    <div class="hero-backdrop" id="heroBackdrop"></div>
+                    <div class="hero-content">
+                        <h1 class="hero-title" id="heroTitle">Welcome to CineVerse</h1>
+                        <p class="hero-overview" id="heroOverview">Discover movies, TV shows, and more. Explore our vast collection and find your next favorite film.</p>
+                        <div class="hero-actions">
+                            <button class="btn btn-primary" onclick="showPage('movies')">
+                                <i class="fas fa-play"></i> Explore Movies
+                            </button>
+                            <button class="btn btn-secondary" onclick="showPage('trending')">
+                                <i class="fas fa-fire"></i> Trending Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-star"></i> Now Playing</h2>
+                    <a href="#" class="btn btn-secondary" onclick="showPage('movies'); return false;">
+                        View All <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="movies-grid" id="nowPlayingMovies">
+                    <!-- Now playing movies will be loaded here -->
+                </div>
+                
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-chart-line"></i> Popular Movies</h2>
+                    <a href="#" class="btn btn-secondary" onclick="showPage('movies'); return false;">
+                        View All <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="movies-grid" id="popularMovies">
+                    <!-- Popular movies will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Movies Page -->
+            <div class="page" id="movies-page">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-film"></i> All Movies</h2>
+                    <div class="search-container" style="max-width: 300px;">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-bar" id="moviesSearch" placeholder="Search movies..." onkeyup="debouncedSearchMovies()">
+                    </div>
+                </div>
+                
+                <div class="filters" id="genreFilters">
+                    <!-- Genre filters will be loaded here -->
+                </div>
+                
+                <div class="movies-grid" id="allMovies">
+                    <!-- All movies will be loaded here -->
+                </div>
+                
+                <div class="pagination" id="moviesPagination">
+                    <!-- Pagination will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Favorites Page -->
+            <div class="page" id="favorites-page">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-heart"></i> Favorite Movies</h2>
+                    <button class="btn btn-secondary" id="clearFavoritesBtn" onclick="clearFavorites()">
+                        <i class="fas fa-trash"></i> Clear All
+                    </button>
+                </div>
+                
+                <div class="movies-grid" id="favoritesMovies">
+                    <!-- Favorite movies will be loaded here -->
+                </div>
+                
+                <div class="empty-state" id="emptyFavorites" style="display: none;">
+                    <i class="fas fa-heart-broken"></i>
+                    <h3>No Favorite Movies Yet</h3>
+                    <p>You haven't added any movies to your favorites. Browse movies and click the heart icon to add them here.</p>
+                    <button class="btn btn-primary" onclick="showPage('movies')" style="margin-top: 1.5rem;">
+                        <i class="fas fa-film"></i> Browse Movies
+                    </button>
+                </div>
+            </div>
+
+            <!-- Trending Page -->
+            <div class="page" id="trending-page">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-fire"></i> Trending Now</h2>
+                    <div class="filters">
+                        <button class="filter-btn active" data-trending="day" onclick="loadTrending('day')">Today</button>
+                        <button class="filter-btn" data-trending="week" onclick="loadTrending('week')">This Week</button>
+                    </div>
+                </div>
+                
+                <div class="movies-grid" id="trendingMovies">
+                    <!-- Trending movies will be loaded here -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>CineVerse &copy; 2023 | Powered by <a href="https://www.themoviedb.org/" target="_blank">TMDB API</a></p>
+            <p>Discover, explore, and save your favorite movies</p>
+        </footer>
+
+        <!-- Movie Details Modal -->
+        <div class="modal-overlay" id="movieModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="modalMovieTitle">Movie Details</h3>
+                    <button class="modal-close" onclick="closeModal()">&times;</button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- Movie details will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div class="toast" id="toast">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage">Movie added to favorites!</span>
+        </div>
+    </div>
+
+    <script>
+        // API Configuration
+        const TMDB_API_KEY = 'YOUR_TMDB_API_KEY'; // Replace with your TMDB API key
+        const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
+        const IMAGE_BASE_URL = 'https://image.tmdb.org/t/p';
+        
+        // For demo purposes, we'll use a placeholder if no API key is provided
+        const USE_DEMO_DATA = !TMDB_API_KEY || TMDB_API_KEY === 'YOUR_TMDB_API_KEY';
+        
+        // App State
+        let currentPage = 'home';
+        let currentMoviesPage = 1;
+        let totalMoviesPages = 1;
+        let currentGenre = 'all';
+        let currentSearchQuery = '';
+        let currentTrendingType = 'day';
+        let favorites = new Set();
+        let genres = [];
+        
+        // DOM Elements
+        const pages = {
+            home: document.getElementById('home-page'),
+            movies: document.getElementById('movies-page'),
+            favorites: document.getElementById('favorites-page'),
+            trending: document.getElementById('trending-page')
+        };
+        
+        const movieContainers = {
+            nowPlaying: document.getElementById('nowPlayingMovies'),
+            popular: document.getElementById('popularMovies'),
+            all: document.getElementById('allMovies'),
+            favorites: document.getElementById('favoritesMovies'),
+            trending: document.getElementById('trendingMovies')
+        };
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load saved theme
+            loadTheme();
+            
+            // Load favorites from localStorage
+            loadFavorites();
+            
+            // Setup event listeners
+            setupEventListeners();
+            
+            // Load initial data
+            if (USE_DEMO_DATA) {
+                loadDemoData();
+                showToast('Using demo data. Add your TMDB API key for real data.', 'info');
+            } else {
+                loadHomePageData();
+                loadGenres();
+                loadMoviesPage();
+            }
+            
+            // Set active nav link
+            updateNavLinks();
+        });
+
+        // Load saved theme from localStorage
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('cineverse-theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            
+            // Update toggle button position
+            const toggle = document.getElementById('themeToggle');
+            if (savedTheme === 'dark') {
+                toggle.querySelector('.fa-sun').style.opacity = '0.5';
+                toggle.querySelector('.fa-moon').style.opacity = '1';
+            } else {
+                toggle.querySelector('.fa-sun').style.opacity = '1';
+                toggle.querySelector('.fa-moon').style.opacity = '0.5';
+            }
+        }
+
+        // Toggle theme
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('cineverse-theme', newTheme);
+            
+            // Update toggle button icons
+            const toggle = document.getElementById('themeToggle');
+            if (newTheme === 'dark') {
+                toggle.querySelector('.fa-sun').style.opacity = '0.5';
+                toggle.querySelector('.fa-moon').style.opacity = '1';
+            } else {
+                toggle.querySelector('.fa-sun').style.opacity = '1';
+                toggle.querySelector('.fa-moon').style.opacity = '0.5';
+            }
+        }
+
+        // Load favorites from localStorage
+        function loadFavorites() {
+            const savedFavorites = localStorage.getItem('cineverse-favorites');
+            if (savedFavorites) {
+                try {
+                    const favoritesArray = JSON.parse(savedFavorites);
+                    favorites = new Set(favoritesArray);
+                } catch (error) {
+                    console.error('Error loading favorites:', error);
+                    favorites = new Set();
+                }
+            }
+        }
+
+        // Save favorites to localStorage
+        function saveFavorites() {
+            const favoritesArray = Array.from(favorites);
+            localStorage.setItem('cineverse-favorites', JSON.stringify(favoritesArray));
+        }
+
+        // Toggle favorite status for a movie
+        function toggleFavorite(movieId) {
+            if (favorites.has(movieId)) {
+                favorites.delete(movieId);
+                showToast('Movie removed from favorites');
+            } else {
+                favorites.add(movieId);
+                showToast('Movie added to favorites!');
+            }
+            saveFavorites();
+            
+            // Update UI if we're on favorites page
+            if (currentPage === 'favorites') {
+                loadFavoritesPage();
+            }
+        }
+
+        // Clear all favorites
+        function clearFavorites() {
+            if (favorites.size === 0) return;
+            
+            if (confirm('Are you sure you want to remove all movies from your favorites?')) {
+                favorites.clear();
+                saveFavorites();
+                loadFavoritesPage();
+                showToast('All favorites cleared');
+            }
+        }
+
+        // Show a specific page
+        function showPage(pageId) {
+            // Hide all pages
+            Object.keys(pages).forEach(key => {
+                pages[key].classList.remove('active');
+            });
+            
+            // Show the requested page
+            pages[pageId].classList.add('active');
+            currentPage = pageId;
+            
+            // Update nav links
+            updateNavLinks();
+            
+            // Load page-specific data
+            switch(pageId) {
+                case 'home':
+                    if (!USE_DEMO_DATA) loadHomePageData();
+                    break;
+                case 'movies':
+                    loadMoviesPage();
+                    break;
+                case 'favorites':
+                    loadFavoritesPage();
+                    break;
+                case 'trending':
+                    loadTrending(currentTrendingType);
+                    break;
+            }
+        }
+
+        // Update navigation links
+        function updateNavLinks() {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                
+                // Determine which nav link should be active
+                if (currentPage === 'home' && link.textContent === 'Home') {
+                    link.classList.add('active');
+                } else if (currentPage === 'movies' && link.textContent === 'Movies') {
+                    link.classList.add('active');
+                } else if (currentPage === 'favorites' && link.textContent === 'Favorites') {
+                    link.classList.add('active');
+                } else if (currentPage === 'trending' && link.textContent === 'Trending') {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Theme toggle
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+            
+            // Close modal when clicking outside
+            document.getElementById('movieModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+            
+            // Close modal with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+            });
+        }
+
+        // Load home page data
+        async function loadHomePageData() {
+            try {
+                // Load hero movie (a popular movie)
+                const heroMovie = await fetchFromAPI('/movie/popular?page=1');
+                if (heroMovie.results && heroMovie.results.length > 0) {
+                    updateHeroSection(heroMovie.results[0]);
+                }
+                
+                // Load now playing movies
+                const nowPlaying = await fetchFromAPI('/movie/now_playing?page=1');
+                renderMovies(nowPlaying.results || [], 'nowPlaying');
+                
+                // Load popular movies
+                const popular = await fetchFromAPI('/movie/popular?page=1');
+                renderMovies(popular.results || [], 'popular');
+            } catch (error) {
+                console.error('Error loading home page data:', error);
+                showToast('Error loading data. Please try again.', 'error');
+            }
+        }
+
+        // Update hero section with movie data
+        function updateHeroSection(movie) {
+            if (!movie) return;
+            
+            document.getElementById('heroTitle').textContent = movie.title;
+            document.getElementById('heroOverview').textContent = 
+                movie.overview || 'Discover amazing movies and TV shows.';
+            
+            if (movie.backdrop_path) {
+                document.getElementById('heroBackdrop').style.backgroundImage = 
+                    `url(${IMAGE_BASE_URL}/original${movie.backdrop_path})`;
+            }
+            
+            // Add click event to hero
+            document.getElementById('heroSection').onclick = () => showMovieDetails(movie.id);
+        }
+
+        // Load movies page
+        async function loadMoviesPage(page = 1) {
+            currentMoviesPage = page;
+            
+            try {
+                let url = `/movie/popular?page=${page}`;
+                
+                if (currentGenre !== 'all') {
+                    url = `/discover/movie?page=${page}&with_genres=${currentGenre}`;
+                }
+                
+                if (currentSearchQuery) {
+                    url = `/search/movie?page=${page}&query=${encodeURIComponent(currentSearchQuery)}`;
+                }
+                
+                const data = await fetchFromAPI(url);
+                renderMovies(data.results || [], 'all');
+                
+                // Update pagination
+                totalMoviesPages = Math.min(data.total_pages || 1, 500); // TMDB limits to 500 pages
+                updatePagination();
+            } catch (error) {
+                console.error('Error loading movies:', error);
+                showToast('Error loading movies. Please try again.', 'error');
+            }
+        }
+
+        // Load favorites page
+        async function loadFavoritesPage() {
+            const container = movieContainers.favorites;
+            const emptyState = document.getElementById('emptyFavorites');
+            
+            if (favorites.size === 0) {
+                container.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            container.innerHTML = '<div class="loading-spinner"><div class="spinner"></div><p>Loading favorites...</p></div>';
+            
+            try {
+                const moviePromises = Array.from(favorites).map(id => 
+                    fetchFromAPI(`/movie/${id}`)
+                );
+                
+                const movies = await Promise.all(moviePromises);
+                renderMovies(movies, 'favorites');
+            } catch (error) {
+                console.error('Error loading favorites:', error);
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-circle"></i><h3>Error loading favorites</h3><p>Please try again later.</p></div>';
+            }
+        }
+
+        // Load trending movies
+        async function loadTrending(type = 'day') {
+            currentTrendingType = type;
+            
+            // Update active filter button
+            document.querySelectorAll('[data-trending]').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-trending') === type) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            try {
+                const data = await fetchFromAPI(`/trending/movie/${type}?page=1`);
+                renderMovies(data.results || [], 'trending');
+            } catch (error) {
+                console.error('Error loading trending movies:', error);
+                showToast('Error loading trending movies. Please try again.', 'error');
+            }
+        }
+
+        // Load genres
+        async function loadGenres() {
+            try {
+                const data = await fetchFromAPI('/genre/movie/list');
+                genres = data.genres || [];
+                renderGenreFilters();
+            } catch (error) {
+                console.error('Error loading genres:', error);
+                genres = [];
+            }
+        }
+
+        // Render genre filters
+        function renderGenreFilters() {
+            const container = document.getElementById('genreFilters');
+            container.innerHTML = '';
+            
+            // Add "All" filter
+            const allButton = document.createElement('button');
+            allButton.className = `filter-btn ${currentGenre === 'all' ? 'active' : ''}`;
+            allButton.textContent = 'All';
+            allButton.onclick = () => filterByGenre('all');
+            container.appendChild(allButton);
+            
+            // Add genre filters
+            genres.forEach(genre => {
+                const button = document.createElement('button');
+                button.className = `filter-btn ${currentGenre === genre.id.toString() ? 'active' : ''}`;
+                button.textContent = genre.name;
+                button.onclick = () => filterByGenre(genre.id);
+                container.appendChild(button);
+            });
+        }
+
+        // Filter movies by genre
+        function filterByGenre(genreId) {
+            currentGenre = genreId;
+            currentSearchQuery = '';
+            document.getElementById('moviesSearch').value = '';
+            loadMoviesPage(1);
+            renderGenreFilters();
+        }
+
+        // Search movies
+        function searchMovies(query) {
+            currentSearchQuery = query;
+            currentGenre = 'all';
+            loadMoviesPage(1);
+            renderGenreFilters();
+        }
+
+        // Debounced search for better performance
+        let searchTimeout;
+        function debouncedSearch() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                const query = document.getElementById('searchInput').value.trim();
+                if (query) {
+                    searchMovies(query);
+                    showPage('movies');
+                }
+            }, 500);
+        }
+
+        function debouncedSearchMovies() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                const query = document.getElementById('moviesSearch').value.trim();
+                if (query) {
+                    searchMovies(query);
+                } else if (currentSearchQuery) {
+                    currentSearchQuery = '';
+                    loadMoviesPage(1);
+                }
+            }, 500);
+        }
+
+        // Render movies to a container
+        function renderMovies(movies, containerId) {
+            const container = movieContainers[containerId];
+            
+            if (!movies || movies.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-film"></i><h3>No movies found</h3><p>Try adjusting your search or filters.</p></div>';
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            movies.forEach(movie => {
+                const movieCard = createMovieCard(movie);
+                container.appendChild(movieCard);
+            });
+        }
+
+        // Create a movie card element
+        function createMovieCard(movie) {
+            const card = document.createElement('div');
+            card.className = 'movie-card';
+            
+            const posterUrl = movie.poster_path 
+                ? `${IMAGE_BASE_URL}/w342${movie.poster_path}`
+                : 'https://via.placeholder.com/342x513?text=No+Poster';
+            
+            const year = movie.release_date ? movie.release_date.split('-')[0] : 'N/A';
+            const rating = movie.vote_average ? movie.vote_average.toFixed(1) : 'N/A';
+            const isFavorite = favorites.has(movie.id);
+            
+            // Get movie genres
+            let movieGenres = [];
+            if (movie.genre_ids && genres.length > 0) {
+                movieGenres = movie.genre_ids
+                    .map(id => genres.find(g => g.id === id))
+                    .filter(Boolean)
+                    .slice(0, 2);
+            } else if (movie.genres) {
+                movieGenres = movie.genres.slice(0, 2);
+            }
+            
+            card.innerHTML = `
+                ${movie.vote_average >= 8 ? '<div class="movie-card-badge">Top Rated</div>' : ''}
+                <img src="${posterUrl}" alt="${movie.title}" class="movie-poster" loading="lazy">
+                <div class="movie-content">
+                    <div class="movie-header">
+                        <div>
+                            <h3 class="movie-title" title="${movie.title}">${movie.title}</h3>
+                            <div class="movie-year">${year}</div>
+                        </div>
+                        <div class="movie-rating">
+                            <i class="fas fa-star"></i>
+                            <span>${rating}</span>
+                        </div>
+                    </div>
+                    <p class="movie-overview" title="${movie.overview || ''}">${movie.overview || 'No overview available.'}</p>
+                    ${movieGenres.length > 0 ? `
+                        <div class="movie-genres">
+                            ${movieGenres.map(genre => `<span class="genre-tag">${genre.name}</span>`).join('')}
+                        </div>
+                    ` : ''}
+                    <div class="movie-actions">
+                        <button class="btn btn-secondary" onclick="showMovieDetails(${movie.id})">
+                            <i class="fas fa-info-circle"></i> Details
+                        </button>
+                        <button class="favorite-btn ${isFavorite ? 'active' : ''}" onclick="toggleFavorite(${movie.id})">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // Add click event to entire card (except buttons)
+            card.addEventListener('click', (e) => {
+                if (!e.target.closest('button')) {
+                    showMovieDetails(movie.id);
+                }
+            });
+            
+            return card;
+        }
+
+        // Update pagination
+        function updatePagination() {
+            const container = document.getElementById('moviesPagination');
+            container.innerHTML = '';
+            
+            const maxVisiblePages = 5;
+            let startPage = Math.max(1, currentMoviesPage - Math.floor(maxVisiblePages / 2));
+            let endPage = Math.min(totalMoviesPages, startPage + maxVisiblePages - 1);
+            
+            if (endPage - startPage + 1 < maxVisiblePages) {
+                startPage = Math.max(1, endPage - maxVisiblePages + 1);
+            }
+            
+            // Previous button
+            const prevButton = document.createElement('button');
+            prevButton.className = `page-btn ${currentMoviesPage === 1 ? 'disabled' : ''}`;
+            prevButton.innerHTML = '<i class="fas fa-chevron-left"></i>';
+            prevButton.onclick = () => {
+                if (currentMoviesPage > 1) loadMoviesPage(currentMoviesPage - 1);
+            };
+            container.appendChild(prevButton);
+            
+            // Page numbers
+            for (let i = startPage; i <= endPage; i++) {
+                const pageButton = document.createElement('button');
+                pageButton.className = `page-btn ${i === currentMoviesPage ? 'active' : ''}`;
+                pageButton.textContent = i;
+                pageButton.onclick = () => loadMoviesPage(i);
+                container.appendChild(pageButton);
+            }
+            
+            // Next button
+            const nextButton = document.createElement('button');
+            nextButton.className = `page-btn ${currentMoviesPage === totalMoviesPages ? 'disabled' : ''}`;
+            nextButton.innerHTML = '<i class="fas fa-chevron-right"></i>';
+            nextButton.onclick = () => {
+                if (currentMoviesPage < totalMoviesPages) loadMoviesPage(currentMoviesPage + 1);
+            };
+            container.appendChild(nextButton);
+        }
+
+        // Show movie details in modal
+        async function showMovieDetails(movieId) {
+            try {
+                const movie = await fetchFromAPI(`/movie/${movieId}`);
+                const credits = await fetchFromAPI(`/movie/${movieId}/credits`);
+                
+                renderMovieDetails(movie, credits);
+                document.getElementById('movieModal').classList.add('active');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            } catch (error) {
+                console.error('Error loading movie details:', error);
+                showToast('Error loading movie details. Please try again.', 'error');
+            }
+        }
+
+        // Render movie details in modal
+        function renderMovieDetails(movie, credits) {
+            const container = document.getElementById('modalBody');
+            const isFavorite = favorites.has(movie.id);
+            
+            const posterUrl = movie.poster_path 
+                ? `${IMAGE_BASE_URL}/w500${movie.poster_path}`
+                : 'https://via.placeholder.com/500x750?text=No+Poster';
+            
+            const backdropUrl = movie.backdrop_path 
+                ? `${IMAGE_BASE_URL}/original${movie.backdrop_path}`
+                : '';
+            
+            const year = movie.release_date ? movie.release_date.split('-')[0] : 'N/A';
+            const rating = movie.vote_average ? movie.vote_average.toFixed(1) : 'N/A';
+            const runtime = movie.runtime ? `${Math.floor(movie.runtime / 60)}h ${movie.runtime % 60}m` : 'N/A';
+            
+            // Get directors
+            const directors = credits.crew ? 
+                credits.crew.filter(person => person.job === 'Director').slice(0, 3) : [];
+            
+            // Get main cast
+            const cast = credits.cast ? 
+                credits.cast.slice(0, 5).map(person => person.name).join(', ') : 'N/A';
+            
+            // Get genres
+            const genres = movie.genres ? 
+                movie.genres.map(genre => genre.name).join(', ') : 'N/A';
+            
+            container.innerHTML = `
+                <div class="movie-detail">
+                    <div>
+                        <img src="${posterUrl}" alt="${movie.title}" class="detail-poster">
+                        <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                            <button class="btn btn-primary" style="flex: 1;" onclick="toggleFavorite(${movie.id}); closeModal();">
+                                <i class="fas fa-heart"></i> ${isFavorite ? 'Remove from Favorites' : 'Add to Favorites'}
+                            </button>
+                            ${movie.homepage ? `
+                                <a href="${movie.homepage}" target="_blank" class="btn btn-secondary" style="flex: 1;">
+                                    <i class="fas fa-external-link-alt"></i> Website
+                                </a>
+                            ` : ''}
+                        </div>
+                    </div>
+                    
+                    <div class="detail-content">
+                        <h2>${movie.title}</h2>
+                        
+                        <div class="detail-meta">
+                            <div class="detail-rating">
+                                <i class="fas fa-star"></i>
+                                <span>${rating}/10</span>
+                            </div>
+                            <div class="detail-year">${year}</div>
+                            <div class="detail-runtime">${runtime}</div>
+                            ${movie.adult ? '<div style="background-color: #e74c3c; color: white; padding: 0.3rem 0.7rem; border-radius: 4px; font-size: 0.8rem;">18+</div>' : ''}
+                        </div>
+                        
+                        <h4 style="margin-bottom: 0.5rem; color: var(--text-color);">Overview</h4>
+                        <p class="detail-overview">${movie.overview || 'No overview available.'}</p>
+                        
+                        <div class="detail-info">
+                            <div class="info-item">
+                                <h4>Genres</h4>
+                                <p>${genres}</p>
+                            </div>
+                            
+                            <div class="info-item">
+                                <h4>Director${directors.length !== 1 ? 's' : ''}</h4>
+                                <p>${directors.length > 0 ? directors.map(d => d.name).join(', ') : 'N/A'}</p>
+                            </div>
+                            
+                            <div class="info-item">
+                                <h4>Cast</h4>
+                                <p>${cast}</p>
+                            </div>
+                            
+                            <div class="info-item">
+                                <h4>Budget</h4>
+                                <p>${movie.budget ? `$${movie.budget.toLocaleString()}` : 'N/A'}</p>
+                            </div>
+                            
+                            <div class="info-item">
+                                <h4>Revenue</h4>
+                                <p>${movie.revenue ? `$${movie.revenue.toLocaleString()}` : 'N/A'}</p>
+                            </div>
+                            
+                            <div class="info-item">
+                                <h4>Status</h4>
+                                <p>${movie.status || 'N/A'}</p>
+                            </div>
+                        </div>
+                        
+                        ${movie.tagline ? `
+                            <div style="margin-top: 1.5rem; padding: 1rem; background-color: var(--light-gray); border-radius: var(--border-radius);">
+                                <h4 style="margin-bottom: 0.5rem; color: var(--text-color);">Tagline</h4>
+                                <p style="font-style: italic; color: var(--text-secondary);">"${movie.tagline}"</p>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+            
+            // Update modal title
+            document.getElementById('modalMovieTitle').textContent = movie.title;
+            
+            // Set modal background if available
+            if (backdropUrl) {
+                container.parentElement.parentElement.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url(${backdropUrl})`;
+                container.parentElement.parentElement.style.backgroundSize = 'cover';
+                container.parentElement.parentElement.style.backgroundPosition = 'center';
+            }
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('movieModal').classList.remove('active');
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.className = 'toast';
+            
+            if (type === 'error') {
+                toast.innerHTML = `<i class="fas fa-exclamation-circle"></i><span id="toastMessage">${message}</span>`;
+            } else if (type === 'info') {
+                toast.innerHTML = `<i class="fas fa-info-circle"></i><span id="toastMessage">${message}</span>`;
+            } else {
+                toast.innerHTML = `<i class="fas fa-check-circle"></i><span id="toastMessage">${message}</span>`;
+            }
+            
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 10);
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Fetch data from TMDB API or use demo data
+        async function fetchFromAPI(endpoint) {
+            if (USE_DEMO_DATA) {
+                return getDemoData(endpoint);
+            }
+            
+            try {
+                const url = `${TMDB_BASE_URL}${endpoint}${endpoint.includes('?') ? '&' : '?'}api_key=${TMDB_API_KEY}&language=en-US`;
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    throw new Error(`API Error: ${response.status}`);
+                }
+                
+                return await response.json();
+            } catch (error) {
+                console.error('Error fetching from API:', error);
+                throw error;
+            }
+        }
+
+        // Demo data for when no API key is provided
+        function getDemoData(endpoint) {
+            // Simulate API delay
+            return new Promise(resolve => {
+                setTimeout(() => {
+                    const demoMovies = [
+                        {
+                            id: 1,
+                            title: "The Shawshank Redemption",
+                            poster_path: null,
+                            backdrop_path: null,
+                            overview: "Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency.",
+                            release_date: "1994-09-23",
+                            vote_average: 8.7,
+                            genre_ids: [18, 80],
+                            popularity: 100.0
+                        },
+                        {
+                            id: 2,
+                            title: "The Godfather",
+                            poster_path: null,
+                            backdrop_path: null,
+                            overview: "The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant son.",
+                            release_date: "1972-03-24",
+                            vote_average: 8.7,
+                            genre_ids: [18, 80, 53],
+                            popularity: 95.0
+                        },
+                        {
+                            id: 3,
+                            title: "The Dark Knight",
+                            poster_path: null,
+                            backdrop_path: null,
+                            overview: "When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.",
+                            release_date: "2008-07-18",
+                            vote_average: 8.5,
+                            genre_ids: [18, 28, 80, 53],
+                            popularity: 90.0
+                        },
+                        {
+                            id: 4,
+                            title: "Pulp Fiction",
+                            poster_path: null,
+                            backdrop_path: null,
+                            overview: "The lives of two mob hitmen, a boxer, a gangster and his wife intertwine in four tales of violence and redemption.",
+                            release_date: "1994-10-14",
+                            vote_average: 8.5,
+                            genre_ids: [53, 80],
+                            popularity: 85.0
+                        },
+                        {
+                            id: 5,
+                            title: "Inception",
+                            poster_path: null,
+                            backdrop_path: null,
+                            overview: "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.",
+                            release_date: "2010-07-16",
+                            vote_average: 8.3,
+                            genre_ids: [28, 878, 53],
+                            popularity: 80.0
+                        },
+                        {
+                            id: 6,
+                            title: "Parasite",
+                            poster_path: null,
+                            backdrop_path: null,
+                            overview: "Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.",
+                            release_date: "2019-11-08",
+                            vote_average: 8.5,
+                            genre_ids: [35, 18, 53],
+                            popularity: 75.0
+                        },
+                        {
+                            id: 7,
+                            title: "Spirited Away",
+                            poster_path: null,
+                            backdrop_path: null,
+                            overview: "During her family's move to the suburbs, a sullen 10-year-old girl wanders into a world ruled by gods, witches, and spirits, and where humans are changed into beasts.",
+                            release_date: "2001-07-20",
+                            vote_average: 8.5,
+                            genre_ids: [14, 12, 16],
+                            popularity: 70.0
+                        },
+                        {
+                            id: 8,
+                            title: "Interstellar",
+                            poster_path: null,
+                            backdrop_path: null,
+                            overview: "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
+                            release_date: "2014-11-07",
+                            vote_average: 8.3,
+                            genre_ids: [12, 18, 878],
+                            popularity: 65.0
+                        }
+                    ];
+                    
+                    // Demo genres
+                    const demoGenres = [
+                        { id: 28, name: "Action" },
+                        { id: 12, name: "Adventure" },
+                        { id: 16, name: "Animation" },
+                        { id: 35, name: "Comedy" },
+                        { id: 80, name: "Crime" },
+                        { id: 18, name: "Drama" },
+                        { id: 14, name: "Fantasy" },
+                        { id: 27, name: "Horror" },
+                        { id: 53, name: "Thriller" },
+                        { id: 878, name: "Science Fiction" }
+                    ];
+                    
+                    // Handle different endpoints
+                    if (endpoint.includes('/movie/popular')) {
+                        resolve({
+                            results: demoMovies,
+                            total_pages: 3,
+                            total_results: 24
+                        });
+                    } else if (endpoint.includes('/movie/now_playing')) {
+                        resolve({
+                            results: demoMovies.slice(0, 4),
+                            total_pages: 1,
+                            total_results: 4
+                        });
+                    } else if (endpoint.includes('/trending/movie/')) {
+                        resolve({
+                            results: demoMovies.slice(2, 8),
+                            total_pages: 1,
+                            total_results: 6
+                        });
+                    } else if (endpoint.includes('/genre/movie/list')) {
+                        resolve({
+                            genres: demoGenres
+                        });
+                    } else if (endpoint.includes('/movie/')) {
+                        const match = endpoint.match(/\/movie\/(\d+)/);
+                        if (match) {
+                            const movieId = parseInt(match[1]);
+                            const movie = demoMovies.find(m => m.id === movieId) || demoMovies[0];
+                            resolve({
+                                ...movie,
+                                genres: demoGenres.filter(g => movie.genre_ids.includes(g.id)),
+                                runtime: 142,
+                                budget: 65000000,
+                                revenue: 283400000,
+                                status: "Released",
+                                tagline: "Fear can hold you prisoner. Hope can set you free.",
+                                homepage: "https://www.themoviedb.org/movie"
+                            });
+                        }
+                    } else if (endpoint.includes('/search/movie')) {
+                        resolve({
+                            results: demoMovies.filter(m => 
+                                m.title.toLowerCase().includes(currentSearchQuery.toLowerCase())
+                            ),
+                            total_pages: 1,
+                            total_results: 8
+                        });
+                    } else if (endpoint.includes('/discover/movie')) {
+                        resolve({
+                            results: demoMovies.filter(m => 
+                                m.genre_ids.includes(parseInt(currentGenre))
+                            ),
+                            total_pages: 1,
+                            total_results: 4
+                        });
+                    } else {
+                        resolve({
+                            results: demoMovies,
+                            total_pages: 1,
+                            total_results: 8
+                        });
+                    }
+                }, 300); // Simulate network delay
+            });
+        }
+
+        // Load demo data on initial page
+        function loadDemoData() {
+            // Set demo genres
+            genres = [
+                { id: 28, name: "Action" },
+                { id: 12, name: "Adventure" },
+                { id: 16, name: "Animation" },
+                { id: 35, name: "Comedy" },
+                { id: 80, name: "Crime" },
+                { id: 18, name: "Drama" },
+                { id: 14, name: "Fantasy" },
+                { id: 27, name: "Horror" },
+                { id: 53, name: "Thriller" },
+                { id: 878, name: "Science Fiction" }
+            ];
+            
+            // Load demo movies for home page
+            const demoMovies = [
+                {
+                    id: 1,
+                    title: "The Shawshank Redemption",
+                    poster_path: null,
+                    backdrop_path: null,
+                    overview: "Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency.",
+                    release_date: "1994-09-23",
+                    vote_average: 8.7,
+                    genre_ids: [18, 80],
+                    popularity: 100.0
+                },
+                {
+                    id: 2,
+                    title: "The Godfather",
+                    poster_path: null,
+                    backdrop_path: null,
+                    overview: "The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant son.",
+                    release_date: "1972-03-24",
+                    vote_average: 8.7,
+                    genre_ids: [18, 80, 53],
+                    popularity: 95.0
+                },
+                {
+                    id: 3,
+                    title: "The Dark Knight",
+                    poster_path: null,
+                    backdrop_path: null,
+                    overview: "When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.",
+                    release_date: "2008-07-18",
+                    vote_average: 8.5,
+                    genre_ids: [18, 28, 80, 53],
+                    popularity: 90.0
+                },
+                {
+                    id: 4,
+                    title: "Pulp Fiction",
+                    poster_path: null,
+                    backdrop_path: null,
+                    overview: "The lives of two mob hitmen, a boxer, a gangster and his wife intertwine in four tales of violence and redemption.",
+                    release_date: "1994-10-14",
+                    vote_average: 8.5,
+                    genre_ids: [53, 80],
+                    popularity: 85.0
+                }
+            ];
+            
+            // Update hero section
+            updateHeroSection(demoMovies[0]);
+            
+            // Render movies
+            renderMovies(demoMovies, 'nowPlaying');
+            renderMovies(demoMovies, 'popular');
+            
+            // Render genre filters
+            renderGenreFilters();
+            
+            // Load movies page
+            loadMoviesPage();
+        }
+
+        // Expose functions to global scope
+        window.showPage = showPage;
+        window.toggleFavorite = toggleFavorite;
+        window.clearFavorites = clearFavorites;
+        window.showMovieDetails = showMovieDetails;
+        window.closeModal = closeModal;
+        window.loadTrending = loadTrending;
+        window.filterByGenre = filterByGenre;
+        window.debouncedSearch = debouncedSearch;
+        window.debouncedSearchMovies = debouncedSearchMovies;
+    </script>
+</body>
+</html>
